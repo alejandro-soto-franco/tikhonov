@@ -90,7 +90,7 @@ struct Args {
     #[arg(long, default_value = "X_harmony")]
     output_key: String,
 
-    /// If set, write the benchmark JSON here instead of `output_dir/<md5>.txt`.
+    /// If set, write the benchmark JSON here. The default is `output_dir/<md5>.txt`.
     #[arg(long)]
     bench_json: Option<PathBuf>,
 
