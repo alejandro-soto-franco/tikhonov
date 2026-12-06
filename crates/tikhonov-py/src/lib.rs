@@ -78,10 +78,10 @@ fn build_config_from_kwargs(kwargs: Option<&Bound<'_, PyDict>>) -> PyResult<Harm
     let mut cfg = HarmonyConfig::new();
     let Some(kwargs) = kwargs else { return Ok(cfg) };
 
-    if let Some(v) = kwargs.get_item("nclust")? {
-        if !v.is_none() {
-            cfg = cfg.with_nclust(v.extract::<usize>()?);
-        }
+    if let Some(v) = kwargs.get_item("nclust")?
+        && !v.is_none()
+    {
+        cfg = cfg.with_nclust(v.extract::<usize>()?);
     }
     if let Some(v) = kwargs.get_item("max_iter")? {
         cfg = cfg.with_max_iter(v.extract::<usize>()?);
@@ -100,15 +100,15 @@ fn build_config_from_kwargs(kwargs: Option<&Bound<'_, PyDict>>) -> PyResult<Harm
         };
         cfg = cfg.with_theta(theta);
     }
-    if let Some(v) = kwargs.get_item("lambda_")? {
-        if !v.is_none() {
-            let lam: Vec<f64> = if let Ok(scalar) = v.extract::<f64>() {
-                vec![scalar]
-            } else {
-                v.extract::<Vec<f64>>()?
-            };
-            cfg = cfg.with_lambda(lam);
-        }
+    if let Some(v) = kwargs.get_item("lambda_")?
+        && !v.is_none()
+    {
+        let lam: Vec<f64> = if let Ok(scalar) = v.extract::<f64>() {
+            vec![scalar]
+        } else {
+            v.extract::<Vec<f64>>()?
+        };
+        cfg = cfg.with_lambda(lam);
     }
     if let Some(v) = kwargs.get_item("epsilon_cluster")? {
         cfg = cfg.with_epsilon_cluster(v.extract::<f64>()?);
@@ -125,10 +125,10 @@ fn build_config_from_kwargs(kwargs: Option<&Bound<'_, PyDict>>) -> PyResult<Harm
     if let Some(v) = kwargs.get_item("verbose")? {
         cfg = cfg.with_verbose(v.extract::<bool>()?);
     }
-    if let Some(v) = kwargs.get_item("n_threads")? {
-        if !v.is_none() {
-            cfg = cfg.with_n_threads(v.extract::<usize>()?);
-        }
+    if let Some(v) = kwargs.get_item("n_threads")?
+        && !v.is_none()
+    {
+        cfg = cfg.with_n_threads(v.extract::<usize>()?);
     }
     Ok(cfg)
 }
