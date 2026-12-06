@@ -1,5 +1,5 @@
 """
-Tirosh 2016 oligodendroglioma integration test (Phase 4 Tier 2).
+Tirosh 2016 oligodendroglioma integration test.
 
 Loads the downsampled Tirosh counts shipped with inferCNV, runs scanpy
 normalise + PCA, calls `tikhonov.integrate` with patient as the batch
