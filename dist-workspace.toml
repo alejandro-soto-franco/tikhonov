@@ -12,10 +12,10 @@ installers = ["shell"]
 # Target platforms to build apps for (Rust target-triple syntax).
 #
 # Linux x86_64 only. tikhonov-cli links system HDF5 through hdf5-metno 0.12,
-# which is declared without the `static` feature, so every target needs an
-# HDF5 development package present on the runner. Widening this means either
-# turning on the hdf5-metno `static` feature, so HDF5 builds from source, or
-# adding a per-target system package below and confirming it resolves.
+# which is declared without the `static` feature. Every target therefore needs
+# an HDF5 development package on the runner. Widening the list needs either the
+# hdf5-metno `static` feature (HDF5 builds from source) or a per-target system
+# package below that resolves.
 targets = ["x86_64-unknown-linux-gnu"]
 
 # tikhonov-cli will not link without these on the runner.

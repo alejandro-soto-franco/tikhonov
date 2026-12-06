@@ -9,7 +9,7 @@ and `peak_memory` side by side, saves a 2-panel figure.
 Usage:
     python compare.py \
         --ours benchmarks/patikas/results \
-        --theirs ~/tikhonov-research/harmony2-ms/tahoe/benchmark/results \
+        --theirs path/to/harmony2-ms/tahoe/benchmark/results \
         --out benchmarks/patikas/fig_scaling.png
 """
 

@@ -15,12 +15,12 @@ import tikhonov
 import scanpy as sc
 
 adata = sc.read_h5ad("my_data.h5ad")
-# PCA already computed → obsm["X_pca"]
+# PCA is already in obsm["X_pca"]
 tikhonov.integrate(adata, key="sample", basis="X_pca", adjusted_basis="X_harmony")
-# adata.obsm["X_harmony"] now holds the corrected embedding
+# adata.obsm["X_harmony"] is the corrected embedding
 ```
 
-## Quickstart (arrays, harmonypy-compatible signature)
+## Quickstart with arrays
 
 ```python
 import numpy as np

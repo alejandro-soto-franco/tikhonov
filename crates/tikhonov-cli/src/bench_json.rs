@@ -1,8 +1,8 @@
 //! Patikas-schema benchmark JSON emitter.
 //!
 //! Key order and types mirror
-//! `~/tikhonov-research/harmony2-ms/tahoe/benchmark/results/*.txt` exactly so
-//! that our results drop into their comparison notebook without transformation.
+//! `harmony2-ms/tahoe/benchmark/results/*.txt` exactly, so the results
+//! load in their comparison notebook unchanged.
 
 use serde::{Deserialize, Serialize};
 use std::fs;

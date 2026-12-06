@@ -1,4 +1,4 @@
-//! Tikhonov: pure-Rust Harmony2 single-cell integration.
+//! Pure-Rust Harmony2 single-cell integration.
 #![forbid(unsafe_code)]
 
 pub mod cluster;

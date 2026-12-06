@@ -5,7 +5,7 @@
 //! of cells. Each cell has exactly one `1` per covariate.
 //!
 //! The structure is one-hot per covariate with a known sparsity pattern, so
-//! we store it as `(offset_per_covariate, row_of_cell_per_covariate)` plus
+//! it is stored as `(offset_per_covariate, row_of_cell_per_covariate)` plus
 //! level names. No general sparse library needed.
 
 use crate::HarmonyError;

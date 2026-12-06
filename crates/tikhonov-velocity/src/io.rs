@@ -1,8 +1,8 @@
 //! `.h5ad` reading for the pipeline.
 //!
-//! A copy of `read_obsm_f64` from `tikhonov-cli`'s shim. It is copied rather
-//! than shared because the published `tikhonov-cli` cannot depend on this
-//! unpublished crate; a later version replaces both with the `anndata` crate.
+//! A copy of `read_obsm_f64` from the `tikhonov-cli` shim. The published
+//! `tikhonov-cli` cannot depend on this unpublished crate, so the function is
+//! duplicated. A later version replaces both with the `anndata` crate.
 
 use std::path::Path;
 

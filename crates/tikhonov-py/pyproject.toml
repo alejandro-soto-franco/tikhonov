@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name            = "tikhonov"
-version         = "0.1.0"
+dynamic         = ["version"]
 description     = "Harmony2 single-cell data integration (pure Rust, Python bindings)"
 readme          = "README.md"
 license         = { text = "Apache-2.0" }
@@ -41,4 +41,3 @@ markers   = [
 ]
 
 [tool.pyrefly]
-# Enables full Pyrefly type checking; run with `uvc`. See ~/.claude/rules/pyrefly.md

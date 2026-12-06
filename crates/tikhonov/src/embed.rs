@@ -25,7 +25,7 @@ pub fn l2_normalize_cols(z: ArrayView2<'_, f64>) -> Array2<f64> {
 /// kmeans++ centroid initialisation on `z_cos` (`d × n`, columns unit-norm).
 ///
 /// Returns a `d × k` matrix whose columns are centroids, L2-normalised.
-/// Determinism: seeded `ChaCha8Rng`; two calls with the same seed produce the same centers.
+/// Determinism: seeded `ChaCha8Rng`; two calls with the same seed produce the same centres.
 pub fn kmeans_pp_init(z_cos: ArrayView2<'_, f64>, k: usize, seed: u64) -> Array2<f64> {
     let (d, n) = z_cos.dim();
     assert!(k >= 1 && k <= n, "k must be in 1..=n (got k={k}, n={n})");

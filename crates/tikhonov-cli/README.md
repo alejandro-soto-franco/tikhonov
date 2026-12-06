@@ -1,6 +1,6 @@
 # tikhonov-cli
 
-Standalone CLI for Harmony2 single-cell integration. Reads an `.h5ad` file, runs Harmony2 on a PC embedding, writes the corrected embedding back, and emits Patikas-schema benchmark JSON.
+Command-line Harmony2 for single-cell integration. It reads an `.h5ad` file, runs Harmony2 on a PC embedding, writes the corrected embedding back to the file and emits benchmark JSON in the Patikas schema.
 
 ## Install
 
@@ -31,11 +31,11 @@ The corrected embedding lands in `obsm["X_harmony"]` of the input file.
 
 ## Patikas benchmark reproduction
 
-The flag set matches [Patikas et al. 2026](https://github.com/immunogenomics/harmony2-ms)'s `RunHarmony.R` with one addition (`--input <path>`). Emitted JSON matches the schema at `harmony2-ms/tahoe/benchmark/results/`, so our results drop into their notebook unchanged.
+The flags match `RunHarmony.R` from [Patikas et al. 2026](https://github.com/immunogenomics/harmony2-ms) plus `--input <path>`. The emitted JSON follows the schema at `harmony2-ms/tahoe/benchmark/results/` and loads in their notebook unchanged.
 
 ## HDF5 dependency
 
-This crate links against `libhdf5`. On Fedora: `dnf install hdf5-devel`. On macOS: `brew install hdf5`. On Ubuntu: `apt install libhdf5-dev`. Static builds are available via `hdf5-metno`'s `static` feature at the cost of longer compile times.
+This crate links against `libhdf5`, which is `hdf5-devel` on Fedora (`dnf`), `hdf5` on macOS (`brew`) and `libhdf5-dev` on Ubuntu (`apt`). The `static` feature of `hdf5-metno` builds HDF5 from source and lengthens compilation.
 
 ## License
 

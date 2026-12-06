@@ -13,7 +13,7 @@ pub enum HarmonyError {
     #[error("singular ridge system in cluster {cluster}: {reason}")]
     SingularRidge { cluster: usize, reason: String },
 
-    /// Optimization failed to converge within [`crate::HarmonyConfig::max_iter`].
+    /// Optimisation failed to converge within [`crate::HarmonyConfig::max_iter`].
     #[error("harmony objective failed to converge in {iters} iterations")]
     NotConverged { iters: usize },
 

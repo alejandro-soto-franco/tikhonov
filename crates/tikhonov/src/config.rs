@@ -37,7 +37,7 @@ pub struct HarmonyConfig {
     /// Value in `(0, 1]`. Harmony-R auto-sets this to `0.2` when `n < 40`.
     pub block_size: f64,
 
-    /// Per-covariate reference level (None = no reference; Some(code) = hold fixed).
+    /// Per-covariate reference level (None = no reference; Some(code) = fixed).
     pub reference_values: Option<Vec<Option<u32>>>,
 
     /// RNG seed for the shuffle inside the block-randomised R update.

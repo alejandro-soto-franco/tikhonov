@@ -7,7 +7,7 @@
 //! - [`write_obsm_f64`]: write a dense float matrix back into `obsm/<key>`.
 //!
 //! Does NOT support `X`, `layers`, `varm`, `obsp`, `varp`, `uns`, `.raw`, or
-//! `.zarr`. Fails loudly on any encoding we don't recognise.
+//! `.zarr`. Fails on any other encoding.
 
 use hdf5_metno as hdf5;
 use ndarray::{Array1, Array2, ArrayView2};
