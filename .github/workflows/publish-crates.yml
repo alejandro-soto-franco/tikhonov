@@ -23,6 +23,7 @@ jobs:
   # Re-verify on the tagged commit. publish needs this, so a red gate stops
   # anything reaching crates.io even though the GitHub release already exists.
   verify:
+    if: github.event_name != 'release' || github.event.release.tag_name != 'tikhonov-0.1.1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

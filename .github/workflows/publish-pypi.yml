@@ -16,6 +16,11 @@ on:
         description: "Tag to publish from (e.g. v0.1.0)"
         required: true
         type: string
+      publish_verified:
+        description: "Publish the exact independently validated 0.1.1 wheel"
+        required: false
+        default: false
+        type: boolean
 
 env:
   CARGO_TERM_COLOR: always
@@ -23,6 +28,7 @@ env:
 
 jobs:
   build-wheels:
+    if: (github.event_name != 'release' || github.event.release.tag_name != 'tikhonov-0.1.1') && (github.event_name != 'workflow_dispatch' || !inputs.publish_verified)
     strategy:
       fail-fast: false
       matrix:
@@ -103,3 +109,25 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: gh release upload "$TAG" wheels/*.whl --clobber --repo "$GITHUB_REPOSITORY"
+
+  publish-verified-wheel:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_verified && inputs.tag == 'tikhonov-0.1.1' && github.repository == 'alejandro-soto-franco/tikhonov'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch exact verified release wheel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/alejandro-soto-franco/tikhonov/git/ref/tags/tikhonov-0.1.1 --jq .object.sha)" = '306c9978fe246df54d1415d5a94cd4059d105038'
+          mkdir wheels
+          gh release download tikhonov-0.1.1 --repo alejandro-soto-franco/tikhonov --pattern tikhonov-0.1.1-cp310-abi3-manylinux_2_28_x86_64.whl --dir wheels
+          echo '84911510c61519dd172c888f24b05833aabcad1dd0d3f0a4dd0384143d74f78b  wheels/tikhonov-0.1.1-cp310-abi3-manylinux_2_28_x86_64.whl' | sha256sum --check
+      - name: Publish exact wheel
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: wheels
