@@ -7,7 +7,8 @@ name            = "tikhonov"
 dynamic         = ["version"]
 description     = "Harmony2 single-cell data integration (pure Rust, Python bindings)"
 readme          = "README.md"
-license         = { text = "Apache-2.0" }
+license         = "Apache-2.0"
+license-files   = ["LICENSE"]
 requires-python = ">=3.10"
 keywords        = ["bioinformatics", "single-cell", "harmony", "integration", "scRNA-seq"]
 authors         = [{ name = "Alejandro Soto Franco", email = "sotofranco.eng@gmail.com" }]

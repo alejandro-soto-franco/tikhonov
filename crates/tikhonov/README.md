@@ -18,9 +18,11 @@ println!("converged in {} iters", out.n_iter);
 
 ## Numerical parity
 
-- Tier 1 (CI): maximum relative error `1e-6` against harmony-R 1.2.4 on three synthetic fixtures.
-- Tier 2 (nightly): maximum relative error `1e-3` and cluster majority of at least 99% on Tirosh 2016 oligodendroglioma.
+- Tier 1 target: maximum relative error `1e-6` against harmony-R 1.2.4 on three synthetic fixtures.
+- Tier 2 target: maximum relative error `1e-3` and cluster majority of at least 99% on Tirosh 2016 oligodendroglioma.
 - Patikas tahoe scale (Tier 3) has no results yet.
+
+These are parity targets, not established reference-agreement results; the current unit tests cover the implementation and synthetic cases.
 
 ## License
 
