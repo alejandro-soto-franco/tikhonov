@@ -1,6 +1,8 @@
 # tikhonov
 
-Pure-Rust Harmony2 for single-cell data integration. It has Python bindings and a CLI.
+![Rust · Harmony2](https://img.shields.io/badge/Rust-Harmony2-26675f?style=flat-square)
+
+Tikhonov implements Harmony2 for integrating single-cell datasets.
 
 - [`tikhonov`](crates/tikhonov) is the Rust crate on crates.io.
 - `cargo install tikhonov-cli` installs the `tikhonov` binary.
